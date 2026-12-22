@@ -1,0 +1,7 @@
+# Privado: configuración personal de la máquina
+export-optica-*/
+copia-antes-skynet-*/
+barra/antes/
+# Versiones antiguas del instalable
+optica-instalable-*/
+__pycache__/
