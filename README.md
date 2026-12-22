@@ -1,26 +1,176 @@
-# Óptica — tema rojo sobre negro para KDE Plasma 6
+<p align="center">
+  <img src="assets/banner.svg" alt="ÓPTICA: ojo cibernético y tema rojo para KDE Plasma 6" width="100%">
+</p>
 
-Probado en Debian 13 con Plasma 6.3.6 (Wayland), pantalla de 1920×1080.
+<p align="center">
+  <img src="https://img.shields.io/badge/KDE_Plasma-6.3-E40314?style=for-the-badge&logo=kde&logoColor=white&labelColor=060404" alt="KDE Plasma 6.3">
+  <img src="https://img.shields.io/badge/Debian-13_trixie-E40314?style=for-the-badge&logo=debian&logoColor=white&labelColor=060404" alt="Debian 13">
+  <img src="https://img.shields.io/badge/Wayland-listo-E40314?style=for-the-badge&logo=wayland&logoColor=white&labelColor=060404" alt="Wayland">
+  <img src="https://img.shields.io/badge/pantalla-1920×1080-38474A?style=for-the-badge&labelColor=060404" alt="1920×1080">
+</p>
 
-## Instalar
+<p align="center">
+  <b>Un escritorio que te mira de vuelta.</b><br>
+  Negro profundo, carmesí y gris acero. Una óptica cibernética propia que te acompaña<br>
+  desde el inicio de sesión hasta el botón de inicio.
+</p>
+
+<p align="center">
+  <a href="#-recorrido">Recorrido</a> ·
+  <a href="#-qué-incluye">Qué incluye</a> ·
+  <a href="#-instalación">Instalación</a> ·
+  <a href="#-paleta">Paleta</a> ·
+  <a href="#-créditos">Créditos</a>
+</p>
+
+---
+
+## 👁 Recorrido
+
+<h3 align="center">El portero</h3>
+<p align="center">
+  <img src="assets/login.jpg" alt="Pantalla de inicio de sesión con el ojo y terminales" width="90%"><br>
+  <sub>Terminales que se escriben solas, pupila que se dilata mientras tecleas y un <code>ACCESO DENEGADO</code> si fallas.</sub>
+</p>
+
+<h3 align="center">El despertar</h3>
+<p align="center">
+  <img src="assets/splash.jpg" alt="Pantalla de carga con el ojo abierto" width="90%"><br>
+  <sub>El ojo parpadea, se abre de golpe y sincroniza entre glitches.</sub>
+</p>
+
+<h3 align="center">El escritorio</h3>
+<p align="center">
+  <img src="assets/desk.jpg" alt="Escritorio con fondo Arasaka, anillo central y dock" width="90%"><br>
+  <sub>Fondo con anillo giratorio en tres capas, iconos a medida y la barra partida en dos.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/dock.jpg" alt="Dock central y cápsula de estado" width="90%"><br>
+  <sub>Dock centrado y cápsula de estado, flotantes, con esquinas cortadas. Se esquivan de tus ventanas.</sub>
+</p>
+
+---
+
+## ⚙ Qué incluye
+
+<table>
+  <tr>
+    <th width="90">Icono</th>
+    <th>Pieza</th>
+    <th>Detalle</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="fredo-optica.svg" width="48" alt=""></td>
+    <td><b>Botón de inicio</b></td>
+    <td>La óptica, con un cursor de terminal como pupila.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="iconos/dev.warp.Warp.svg" width="48" alt=""></td>
+    <td><b>Warp</b></td>
+    <td>Prompt con estelas de velocidad.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="iconos/proton-vpn-logo.svg" width="48" alt=""></td>
+    <td><b>Proton VPN</b></td>
+    <td>Escudo con núcleo triangular.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="iconos/docker-desktop.svg" width="48" alt=""></td>
+    <td><b>Docker Desktop</b></td>
+    <td>Contenedores sobre el casco.</td>
+  </tr>
+  <tr>
+    <td align="center">🎨</td>
+    <td><b>Colores e iconos</b></td>
+    <td>Esquema con contraste corregido y miles de iconos con el rojo aclarado.</td>
+  </tr>
+  <tr>
+    <td align="center">🖱</td>
+    <td><b>Cursor, sonidos y Konsole</b></td>
+    <td>Heredados de SkynetRedBlack.</td>
+  </tr>
+</table>
+
+---
+
+## 🚀 Instalación
+
+> [!WARNING]
+> El instalador cambia tu apariencia y reorganiza el panel. Guarda antes la configuración que encuentre en `~/optica-panel-anterior-*`.
+
 ```bash
-cd instalable
+git clone https://github.com/FredoCubap/ARASAK-Plasma-theme.git
+cd ARASAK-Plasma-theme/instalable
 sha256sum -c SHA256SUMS
 tar xzf optica-completo.tar.gz
-./optica/instalar.sh            # --sin-dock para no tocar los paneles
-sudo ./optica/sddm/instalar.sh  # inicio de sesión
+./optica/instalar.sh
 ```
-Si la pantalla de acceso falla: `Ctrl+Alt+F3` y `sudo rm /etc/sddm.conf.d/zz-fredo-optica.conf`.
 
-## Fuentes
-| Carpeta | Contenido |
+| Opción | Qué hace |
 |---|---|
+| `./optica/instalar.sh` | Instala y aplica todo en tu usuario |
+| `./optica/instalar.sh --sin-dock` | Igual, sin tocar los paneles |
+| `./optica/instalar.sh --solo-copiar` | Solo copia los archivos |
+| `sudo ./optica/sddm/instalar.sh` | Pone el ojo en el inicio de sesión |
+
+<details>
+<summary><b>🆘 La pantalla de acceso no aparece</b></summary>
+<br>
+
+Pulsa <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F3</kbd>, entra con tu usuario, ejecuta esto y reinicia:
+
+```bash
+sudo rm /etc/sddm.conf.d/zz-fredo-optica.conf
+```
+</details>
+
+<details>
+<summary><b>🔋 Uso el portátil con batería</b></summary>
+<br>
+
+El anillo giratorio gasta CPU y GPU mientras se ve el escritorio. Para dejar el fondo quieto:
+
+```bash
+plasma-apply-wallpaperimage ~/.local/share/wallpapers/SkynetRedBlack/arasaka.png
+```
+</details>
+
+<details>
+<summary><b>🗂 Estructura del repositorio</b></summary>
+<br>
+
+| Ruta | Contenido |
+|---|---|
+| `instalable/` | Paquete listo para instalar |
 | `splash/` | Pantalla de carga |
 | `sddm/` | Inicio de sesión |
-| `fondo-animado/` | Anillo giratorio |
-| `barra/` | Estilo de Plasma (marco e indicadores) |
+| `fondo-animado/` | Plugin del anillo giratorio |
+| `barra/` | Estilo de Plasma y disposición del dock |
 | `iconos/`, `fredo-*.svg` | Iconos propios |
+| `assets/` | Banner y capturas |
+| `LICENSES/` | Licencias de terceros |
+</details>
 
-## Créditos
-Basado en [SkynetRedBlack](https://github.com/kd0frg/SkynetRedBlack) de kd0frg (MIT, GPL-3.0 y LGPL-3.0).
-El fondo incluye la marca Arasaka (Cyberpunk 2077, CD PROJEKT RED): obra de fan, sin afiliación.
+---
+
+## 🎨 Paleta
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Vacío-060404-060404?style=flat-square" alt="#060404">
+  <img src="https://img.shields.io/badge/Sangre_seca-5F0308-5F0308?style=flat-square" alt="#5F0308">
+  <img src="https://img.shields.io/badge/Carmesí-96030D-96030D?style=flat-square" alt="#96030D">
+  <img src="https://img.shields.io/badge/Alerta-E40314-E40314?style=flat-square" alt="#E40314">
+  <img src="https://img.shields.io/badge/Acero-38474A-38474A?style=flat-square" alt="#38474A">
+  <img src="https://img.shields.io/badge/Niebla-7D9095-7D9095?style=flat-square" alt="#7D9095">
+</p>
+
+---
+
+## 🤝 Créditos
+
+- Base del tema: [SkynetRedBlack](https://github.com/kd0frg/SkynetRedBlack) de **kd0frg** (MIT, GPL-3.0 y LGPL-3.0). Ver [`LICENSES/`](LICENSES/).
+- El fondo incluye la marca **Arasaka** de *Cyberpunk 2077* (CD PROJEKT RED). Obra de fan, sin afiliación ni respaldo.
+- Óptica, splash, inicio de sesión, anillo, dock e iconos propios: hechos a cuatro manos por **Fredo** y **Claude**.
+
+<p align="center"><sub><code>&gt; fin de la transmisión_</code></sub></p>
