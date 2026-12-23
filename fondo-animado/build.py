@@ -33,7 +33,8 @@ svg('r3.svg', arc(251, 14, 166, 2) + arc(251, 194, 258, 2) + arc(251, 282, 346, 
 (OUT / 'metadata.json').write_text(json.dumps({'KPackageStructure': 'Plasma/Wallpaper',
     'KPlugin': {'Id': 'com.fredo.anillo', 'Name': 'Óptica: anillo giratorio', 'Version': '1.0', 'License': 'MIT'},
     'X-Plasma-API-Minimum-Version': '6.0'}, ensure_ascii=False, indent=2))
-(UI / 'main.qml').write_text((pathlib.Path(__file__).parent / 'main.qml').read_text())
+for f in ('main.qml', 'Hud.qml'):
+    (UI / f).write_text((pathlib.Path(__file__).parent / f).read_text())
 print('generado', OUT)
 
 # logo recortado en círculo, para que quede por encima de los anillos

@@ -19,6 +19,8 @@ WallpaperItem {
         Ring { source: "r2.svg"; rotation: root.t * 24 }
         Ring { source: "r3.svg"; rotation: -root.t * 6 }
         Image { source: "logo.png"; x: 808; y: 691 }
+        // aparte: si faltan los sensores de KDE, el anillo sigue funcionando sin datos
+        Loader { source: "Hud.qml" }
     }
 
     // 30 fotogramas por segundo bastan y gastan menos que 60

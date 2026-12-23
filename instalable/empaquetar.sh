@@ -12,7 +12,11 @@ cp instalar.sh "$o/"
 cp "$repo/barra/dock.js" "$o/"
 cp -r "$repo/sddm/." "$o/sddm/"
 cp "$repo/splash/Splash.qml" "$S/plasma/look-and-feel/com.fredo.optica/contents/splash/"
-cp "$repo/fondo-animado/main.qml" "$S/plasma/wallpapers/com.fredo.anillo/contents/ui/"
+cp "$repo/fondo-animado/main.qml" "$repo/fondo-animado/Hud.qml" "$S/plasma/wallpapers/com.fredo.anillo/contents/ui/"
+# iconos propios de aplicaciones; los de Concretum Vault son personales y no van
+for i in "$repo"/iconos/*.svg; do
+  [[ $(basename "$i") == concretum-* ]] || cp "$i" "$S/icons/SkynetRedBlack-Vivo/scalable/apps/"
+done
 for d in ventanas glitch bloqueo; do
   rm -rf "${o:?}/$d"; mkdir "$o/$d"
   tar c -C "$repo/$d" --exclude=antes --exclude=__pycache__ . | tar x -C "$o/$d"

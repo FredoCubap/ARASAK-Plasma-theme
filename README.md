@@ -50,6 +50,12 @@
   <sub>Dock centrado y cápsula de estado, flotantes, con esquinas cortadas. Se esquivan de tus ventanas.</sub>
 </p>
 
+<h3 align="center">El pulso</h3>
+<p align="center">
+  <img src="assets/hud.jpg" alt="Fondo con el monitor de sistema abajo a la izquierda y arcos de CPU y temperatura en el anillo" width="90%"><br>
+  <sub>Abajo a la izquierda, CPU, red, memoria, swap y disco en vivo. En el anillo, CPU y temperatura. El resto de textos son decorado.</sub>
+</p>
+
 <h3 align="center">Las ventanas</h3>
 <p align="center">
   <img src="assets/ventanas.jpg" alt="Ventana activa con borde rojo sobre otra inactiva en gris acero" width="90%"><br>
@@ -97,6 +103,16 @@
     <td align="center"><img src="iconos/docker-desktop.svg" width="48" alt=""></td>
     <td><b>Docker Desktop</b></td>
     <td>Contenedores sobre el casco.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="iconos/rustdesk.svg" width="48" alt=""></td>
+    <td><b>RustDesk</b></td>
+    <td>Dos arcos enfrentados.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="iconos/vscode.svg" width="48" alt=""></td>
+    <td><b>Visual Studio Code</b></td>
+    <td>La cinta plegada, en negro.</td>
   </tr>
   <tr>
     <td align="center">🎨</td>
@@ -188,7 +204,7 @@ El ojo de la pantalla de bloqueo también se anima mientras la pantalla está en
 | `instalable/` | Paquete listo para instalar y `empaquetar.sh`, que lo rehace |
 | `splash/` | Pantalla de carga |
 | `sddm/` | Inicio de sesión |
-| `fondo-animado/` | Plugin del anillo giratorio |
+| `fondo-animado/` | Plugin del anillo giratorio y el monitor de sistema (`Hud.qml`) |
 | `barra/` | Estilo de Plasma y disposición del dock |
 | `ventanas/` | Bordes y botones (Aurorae) |
 | `glitch/` | Efecto de KWin al abrir y cerrar ventanas |
