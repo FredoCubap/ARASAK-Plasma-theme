@@ -1,0 +1,124 @@
+/* Óptica para WhatsApp Web. Generado por build.py: no editar a mano. */
+
+/* Solo con la sesión abierta (#side es la lista de chats): la página del QR es siempre
+   clara y se queda como está. WhatsApp repite sus variables en elementos interiores,
+   de ahí el asterisco. */
+:root:has(#side), :root:has(#side) * {
+  --WDS-background-wash-plain: #060404 !important;
+  --WDS-background-wash-plain-RGB: 6, 4, 4 !important;
+  --WDS-background-wash-inset: #060404 !important;
+  --WDS-background-wash-inset-RGB: 6, 4, 4 !important;
+  --WDS-background-elevated-wash-plain: #0d0809 !important;
+  --WDS-background-elevated-wash-plain-RGB: 13, 8, 9 !important;
+  --WDS-background-elevated-wash-inset: #0d0809 !important;
+  --WDS-background-elevated-wash-inset-RGB: 13, 8, 9 !important;
+  --WDS-surface-default: #060404 !important;
+  --WDS-surface-default-RGB: 6, 4, 4 !important;
+  --WDS-surface-emphasized: #16090b !important;
+  --WDS-surface-emphasized-RGB: 22, 9, 11 !important;
+  --WDS-surface-inverse: #241012 !important;
+  --WDS-surface-inverse-RGB: 36, 16, 18 !important;
+  --WDS-surface-elevated-default: #16090b !important;
+  --WDS-surface-elevated-default-RGB: 22, 9, 11 !important;
+  --WDS-surface-elevated-emphasized: #241012 !important;
+  --WDS-surface-elevated-emphasized-RGB: 36, 16, 18 !important;
+  --WDS-components-surface-nav-bar: #0d0809 !important;
+  --WDS-components-surface-nav-bar-RGB: 13, 8, 9 !important;
+  --WDS-systems-chat-background-wallpaper: #060404 !important;
+  --WDS-systems-chat-background-wallpaper-RGB: 6, 4, 4 !important;
+  --WDS-systems-chat-foreground-wallpaper: #140a0b !important;
+  --WDS-systems-chat-foreground-wallpaper-RGB: 20, 10, 11 !important;
+  --WDS-systems-chat-surface-composer: #16090b !important;
+  --WDS-systems-chat-surface-composer-RGB: 22, 9, 11 !important;
+  --WDS-systems-chat-surface-tray: #060404 !important;
+  --WDS-systems-chat-surface-tray-RGB: 6, 4, 4 !important;
+  --WDS-accent: #e40314 !important;
+  --WDS-accent-RGB: 228, 3, 20 !important;
+  --WDS-accent-deemphasized: #3a0508 !important;
+  --WDS-accent-deemphasized-RGB: 58, 5, 8 !important;
+  --WDS-accent-emphasized: #ffb3b8 !important;
+  --WDS-accent-emphasized-RGB: 255, 179, 184 !important;
+  --WDS-persistent-always-branded: #e40314 !important;
+  --WDS-persistent-always-branded-RGB: 228, 3, 20 !important;
+  --WDS-persistent-activity-indicator: #ff3b46 !important;
+  --WDS-persistent-activity-indicator-RGB: 255, 59, 70 !important;
+  --WDS-secondary-positive: #ff3b46 !important;
+  --WDS-secondary-positive-RGB: 255, 59, 70 !important;
+  --WDS-secondary-positive-deemphasized: #3a0508 !important;
+  --WDS-secondary-positive-deemphasized-RGB: 58, 5, 8 !important;
+  --WDS-components-filter-surface-selected: #5f0308 !important;
+  --WDS-components-filter-surface-selected-RGB: 95, 3, 8 !important;
+  --WDS-content-default: #ece6e6 !important;
+  --WDS-content-default-RGB: 236, 230, 230 !important;
+  --WDS-content-deemphasized: #9fb0b5 !important;
+  --WDS-content-deemphasized-RGB: 159, 176, 181 !important;
+  --WDS-content-disabled: #5f6f73 !important;
+  --WDS-content-disabled-RGB: 95, 111, 115 !important;
+  --WDS-content-action-default: #ece6e6 !important;
+  --WDS-content-action-default-RGB: 236, 230, 230 !important;
+  --WDS-content-action-emphasized: #ff3b46 !important;
+  --WDS-content-action-emphasized-RGB: 255, 59, 70 !important;
+  --WDS-content-external-link: #ff7a82 !important;
+  --WDS-content-external-link-RGB: 255, 122, 130 !important;
+  --WDS-content-on-accent: #ffffff !important;
+  --WDS-content-on-accent-RGB: 255, 255, 255 !important;
+  --WDS-content-inverse: #060404 !important;
+  --WDS-content-inverse-RGB: 6, 4, 4 !important;
+  --WDS-content-read: #ff3b46 !important;
+  --WDS-content-read-RGB: 255, 59, 70 !important;
+  --WDS-systems-bubble-surface-outgoing: #4a070c !important;
+  --WDS-systems-bubble-surface-outgoing-RGB: 74, 7, 12 !important;
+  --WDS-systems-bubble-surface-incoming: #1b2224 !important;
+  --WDS-systems-bubble-surface-incoming-RGB: 27, 34, 36 !important;
+  --WDS-systems-bubble-surface-system: #16090b !important;
+  --WDS-systems-bubble-surface-system-RGB: 22, 9, 11 !important;
+  --WDS-systems-bubble-surface-e2e: #16090b !important;
+  --WDS-systems-bubble-surface-e2e-RGB: 22, 9, 11 !important;
+  --WDS-systems-bubble-surface-business: #16090b !important;
+  --WDS-systems-bubble-surface-business-RGB: 22, 9, 11 !important;
+  --WDS-systems-bubble-content-e2e: #9fb0b5 !important;
+  --WDS-systems-bubble-content-e2e-RGB: 159, 176, 181 !important;
+  --WDS-systems-bubble-content-business: #9fb0b5 !important;
+  --WDS-systems-bubble-content-business-RGB: 159, 176, 181 !important;
+  --WDS-lines-outline-default: #96030d !important;
+  --WDS-lines-outline-default-RGB: 150, 3, 13 !important;
+  --WDS-systems-status-seen: #38474a !important;
+  --WDS-systems-status-seen-RGB: 56, 71, 74 !important;
+  --WDS-surface-highlight: rgba(228, 3, 20, 0.14) !important;
+  --WDS-surface-highlight-RGB: 228, 3, 20 !important;
+  --WDS-surface-pressed: rgba(228, 3, 20, 0.24) !important;
+  --WDS-surface-pressed-RGB: 228, 3, 20 !important;
+  --WDS-components-active-list-row: rgba(228, 3, 20, 0.18) !important;
+  --WDS-components-active-list-row-RGB: 228, 3, 20 !important;
+  --WDS-lines-divider: rgba(228, 3, 20, 0.22) !important;
+  --WDS-lines-divider-RGB: 228, 3, 20 !important;
+  --WDS-lines-outline-deemphasized: rgba(228, 3, 20, 0.3) !important;
+  --WDS-lines-outline-deemphasized-RGB: 228, 3, 20 !important;
+  --WDS-systems-bubble-content-deemphasized: rgba(255, 255, 255, 0.68) !important;
+  --WDS-systems-bubble-content-deemphasized-RGB: 255, 255, 255 !important;
+  --WDS-components-message-bubble-state-layer-incoming: rgba(228, 3, 20, 0.12) !important;
+  --WDS-components-message-bubble-state-layer-incoming-RGB: 228, 3, 20 !important;
+  --WDS-components-message-bubble-state-layer-outgoing: rgba(228, 3, 20, 0.2) !important;
+  --WDS-components-message-bubble-state-layer-outgoing-RGB: 228, 3, 20 !important;
+  --search-input-background: #16090b !important;
+  --panel-background: #0d0809 !important;
+  --panel-background-rgb: 13, 8, 9 !important;
+  scrollbar-color: #96030d transparent;
+}
+
+::selection { background: #96030d; color: #fff; }
+::-webkit-scrollbar-thumb { background: #96030d !important; border-radius: 0 !important; }
+::-webkit-scrollbar-thumb:hover { background: #e40314 !important; }
+
+/* borde carmesí entre la lista y el chat, y bajo la cabecera */
+#side { border-right: 1px solid #5f0308 !important; }
+#main > header { border-bottom: 1px solid #96030d !important; }
+
+/* el ojo, muy tenue sobre el chat; no recibe clics */
+#main::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .07;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij4KPGcgZmlsbD0iI2ZmMTExMSI+CjwhLS0gY3VjaGlsbGEgc3VwZXJpb3IgZSBpbmZlcmlvciAtLT4KPHBhdGggZD0iTTAgMjIgMTIgMTAgMzAgOCA0OCAyIDQxIDE0IDQ4IDIyIDM2IDE2IDI2IDEzLjUwMCAxNCAxNS41MDBaIi8+CjxwYXRoIGQ9Ik0yIDI3IDE0IDMzIDI0IDM1IDM0IDMzIDQ2IDI0IDQwIDM2IDMwIDQxIDI3IDQ3IDIzIDQxIDEzIDM3WiIvPgo8IS0tIGlyaXMgcGFydGlkbyAtLT4KPHBhdGggZD0iTTIyIDE2LjUwMCAxNi41MDAgMTkuNTAwIDE0IDI0LjUwMCAxNi41MDAgMjkuNTAwIDIyIDMyLjUwMFYyOC41MDBMMTkuNTAwIDI3IDE4IDI0LjUwMCAxOS41MDAgMjIgMjIgMjAuNTAwWiIvPgo8cGF0aCBkPSJNMjYgMTYuNTAwIDMxLjUwMCAxOS41MDAgMzQgMjQuNTAwIDMxLjUwMCAyOS41MDAgMjYgMzIuNTAwVjI4LjUwMEwyOC41MDAgMjcgMzAgMjQuNTAwIDI4LjUwMCAyMiAyNiAyMC41MDBaIi8+CjwhLS0gcHVwaWxhOiBjdXJzb3IgZGUgdGVybWluYWwgLS0+CjxwYXRoIGQ9Ik0yMiAyMWg0djdoLTR6Ii8+CjwvZz4KPC9zdmc+Cg==") center / min(46%, 340px) no-repeat;
+}
+
+/* burbujas sin pico */
+[data-icon="tail-in"], [data-icon="tail-out"], [data-testid="tail-in"], [data-testid="tail-out"] { display: none !important; }
