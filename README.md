@@ -50,6 +50,24 @@
   <sub>Dock centrado y cápsula de estado, flotantes, con esquinas cortadas. Se esquivan de tus ventanas.</sub>
 </p>
 
+<h3 align="center">Las ventanas</h3>
+<p align="center">
+  <img src="assets/ventanas.jpg" alt="Ventana activa con borde rojo sobre otra inactiva en gris acero" width="90%"><br>
+  <sub>Esquina cortada, remates en L y botones de placa. La que pierde el foco se queda en gris acero.</sub>
+</p>
+
+<h3 align="center">El glitch</h3>
+<p align="center">
+  <img src="assets/glitch.jpg" alt="Cuatro fases: la ventana entra en franjas rojas y se aplasta al cerrarse" width="90%"><br>
+  <sub>Arriba, al abrir: franjas rotas que encajan. Abajo, al cerrar: tiembla y se apaga como un monitor viejo.</sub>
+</p>
+
+<h3 align="center">El centinela</h3>
+<p align="center">
+  <img src="assets/bloqueo.jpg" alt="Pantalla de bloqueo con el ojo, dos terminales y la hora" width="90%"><br>
+  <sub>El ojo vigila mientras no estás. La contraseña la sigue gestionando KDE: el ojo es solo el fondo.</sub>
+</p>
+
 ---
 
 ## ⚙ Qué incluye
@@ -113,6 +131,18 @@ tar xzf optica-completo.tar.gz
 | `./optica/instalar.sh --sin-dock` | Igual, sin tocar los paneles |
 | `./optica/instalar.sh --solo-copiar` | Solo copia los archivos |
 | `sudo ./optica/sddm/instalar.sh` | Pone el ojo en el inicio de sesión |
+| `./optica/bloqueo/probar.sh` | Abre la pantalla de bloqueo en modo de prueba, sin bloquear |
+| `./optica/bloqueo/aplicar.sh` | Activa el ojo en la pantalla de bloqueo |
+
+La pantalla de bloqueo se copia, pero **no se activa sola**: ejecuta antes `probar.sh` y comprueba que se abre con tu contraseña.
+
+Para quitar una pieza y volver a la de KDE:
+
+```bash
+./optica/ventanas/volver.sh   # bordes y botones
+./optica/glitch/volver.sh     # animación de ventanas
+./optica/bloqueo/volver.sh    # pantalla de bloqueo
+```
 
 <details>
 <summary><b>🆘 La pantalla de acceso no aparece</b></summary>
@@ -126,6 +156,17 @@ sudo rm /etc/sddm.conf.d/zz-fredo-optica.conf
 </details>
 
 <details>
+<summary><b>🔒 La pantalla de bloqueo no me deja entrar</b></summary>
+<br>
+
+Pulsa <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F3</kbd>, entra con tu usuario y ejecuta esto desde la carpeta donde descomprimiste el paquete. Quita el ojo y pide desbloquear tu sesión gráfica:
+
+```bash
+./optica/bloqueo/rescate.sh
+```
+</details>
+
+<details>
 <summary><b>🔋 Uso el portátil con batería</b></summary>
 <br>
 
@@ -134,6 +175,8 @@ El anillo giratorio gasta CPU y GPU mientras se ve el escritorio. Para dejar el 
 ```bash
 plasma-apply-wallpaperimage ~/.local/share/wallpapers/SkynetRedBlack/arasaka.png
 ```
+
+El ojo de la pantalla de bloqueo también se anima mientras la pantalla está encendida: conviene que se apague pronto al bloquear.
 </details>
 
 <details>
@@ -142,11 +185,14 @@ plasma-apply-wallpaperimage ~/.local/share/wallpapers/SkynetRedBlack/arasaka.png
 
 | Ruta | Contenido |
 |---|---|
-| `instalable/` | Paquete listo para instalar |
+| `instalable/` | Paquete listo para instalar y `empaquetar.sh`, que lo rehace |
 | `splash/` | Pantalla de carga |
 | `sddm/` | Inicio de sesión |
 | `fondo-animado/` | Plugin del anillo giratorio |
 | `barra/` | Estilo de Plasma y disposición del dock |
+| `ventanas/` | Bordes y botones (Aurorae) |
+| `glitch/` | Efecto de KWin al abrir y cerrar ventanas |
+| `bloqueo/` | Fondo de la pantalla de bloqueo |
 | `iconos/`, `fredo-*.svg` | Iconos propios |
 | `assets/` | Banner y capturas |
 | `LICENSES/` | Licencias de terceros |
@@ -170,7 +216,8 @@ plasma-apply-wallpaperimage ~/.local/share/wallpapers/SkynetRedBlack/arasaka.png
 ## 🤝 Créditos
 
 - Base del tema: [SkynetRedBlack](https://github.com/kd0frg/SkynetRedBlack) de **kd0frg** (MIT, GPL-3.0 y LGPL-3.0). Ver [`LICENSES/`](LICENSES/).
+- El glitch parte del efecto *Scale* de [KWin](https://invent.kde.org/plasma/kwin), de Vlad Zahorodnii (GPL-2.0 o posterior).
 - El fondo incluye la marca **Arasaka** de *Cyberpunk 2077* (CD PROJEKT RED). Obra de fan, sin afiliación ni respaldo.
-- Óptica, splash, inicio de sesión, anillo, dock e iconos propios: hechos a cuatro manos por **Fredo** y **Claude**.
+- Óptica, splash, inicio de sesión, bloqueo, anillo, dock, ventanas, glitch e iconos propios: hechos a cuatro manos por **Fredo** y **Claude**.
 
 <p align="center"><sub><code>&gt; fin de la transmisión_</code></sub></p>
