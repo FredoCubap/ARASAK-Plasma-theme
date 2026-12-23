@@ -8,6 +8,21 @@ UI = OUT / 'contents/ui'; UI.mkdir(parents=True, exist_ok=True)
 CX, CY, C = 835.5, 455, 280          # centro del anillo en la imagen; centro del SVG
 RED, MID = '#E40314', '#96030D'
 
+HERE = pathlib.Path(__file__).resolve().parent
+(OUT / 'contents/config').mkdir(parents=True, exist_ok=True)
+
+# Variantes con la misma distribución: imagen y emblema inferior (centro y radios)
+VARIANTS = {'kiroshi': (836, 713, 40, 35), 'zetatech': (836, 708, 29, 29)}
+for name, (ex, ey, rx, ry) in VARIANTS.items():
+    src = str(HERE / 'arte' / f'{name}.png')
+    # emblema recortado en elipse, a tamaño de imagen, para que quede por encima de los anillos
+    subprocess.run(['magick', src, '-crop', '1671x941+0+0', '+repage', '(', '-size', '1671x941', 'xc:black', '-fill', 'white',
+        '-draw', f'ellipse {ex},{ey} {rx},{ry} 0,360', ')', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite',
+        '-crop', f'{2*rx+2}x{2*ry+2}+{ex-rx-1}+{ey-ry-1}', '+repage', str(UI / f'logo-{name}.png')], check=True)
+    # base sin el anillo dibujado
+    subprocess.run(['magick', src, '-crop', '1671x941+0+0', '+repage', '-fill', 'none', '-stroke', '#000', '-strokewidth', '57',
+        '-draw', f'circle {CX},{CY} {CX+241},{CY}', str(UI / f'base-{name}.png')], check=True)
+
 # base: anillo estático borrado, logo inferior conservado
 subprocess.run(['magick', str(SRC), '(', '-clone', '0', '-crop', '56x50+808+690', '+repage', ')',
     '(', '-clone', '0', '-fill', 'none', '-stroke', '#000', '-strokewidth', '52', '-draw', f'circle {CX},{CY} {CX+239},{CY}', ')',
@@ -33,8 +48,9 @@ svg('r3.svg', arc(251, 14, 166, 2) + arc(251, 194, 258, 2) + arc(251, 282, 346, 
 (OUT / 'metadata.json').write_text(json.dumps({'KPackageStructure': 'Plasma/Wallpaper',
     'KPlugin': {'Id': 'com.fredo.anillo', 'Name': 'Óptica: anillo giratorio', 'Version': '1.0', 'License': 'MIT'},
     'X-Plasma-API-Minimum-Version': '6.0'}, ensure_ascii=False, indent=2))
-for f in ('main.qml', 'Hud.qml'):
-    (UI / f).write_text((pathlib.Path(__file__).parent / f).read_text())
+for f in ('main.qml', 'Hud.qml', 'config.qml'):
+    (UI / f).write_text((HERE / f).read_text())
+(OUT / 'contents/config/main.xml').write_text((HERE / 'config/main.xml').read_text())
 print('generado', OUT)
 
 # logo recortado en círculo, para que quede por encima de los anillos

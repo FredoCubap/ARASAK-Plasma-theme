@@ -56,6 +56,12 @@
   <sub>Abajo a la izquierda, CPU, red, memoria, swap y disco en vivo. En el anillo, CPU y temperatura. El resto de textos son decorado.</sub>
 </p>
 
+<h3 align="center">Las otras corporaciones</h3>
+<p align="center">
+  <img src="assets/fondos.jpg" alt="Variantes Kiroshi y Zetatech del fondo, con el mismo anillo y monitor de sistema" width="90%"><br>
+  <sub>Kiroshi y Zetatech, con la misma distribución. Se eligen en <i>Configurar escritorio y fondo → Corporación</i>.</sub>
+</p>
+
 <h3 align="center">Las ventanas</h3>
 <p align="center">
   <img src="assets/ventanas.jpg" alt="Ventana activa con borde rojo sobre otra inactiva en gris acero" width="90%"><br>
@@ -225,7 +231,7 @@ El ojo de la pantalla de bloqueo también se anima mientras la pantalla está en
 | `instalable/` | Paquete listo para instalar y `empaquetar.sh`, que lo rehace |
 | `splash/` | Pantalla de carga |
 | `sddm/` | Inicio de sesión |
-| `fondo-animado/` | Plugin del anillo giratorio y el monitor de sistema (`Hud.qml`) |
+| `fondo-animado/` | Plugin del anillo giratorio, sus tres variantes y el monitor de sistema (`Hud.qml`) |
 | `barra/` | Estilo de Plasma (panel, avisos, volumen) y disposición del dock |
 | `terminal/` | Paleta para Warp y Konsole, y prompt de Bash |
 | `whatsapp/` | Tema CSS para Whatsie |
@@ -256,7 +262,7 @@ El ojo de la pantalla de bloqueo también se anima mientras la pantalla está en
 
 - Base del tema: [SkynetRedBlack](https://github.com/kd0frg/SkynetRedBlack) de **kd0frg** (MIT, GPL-3.0 y LGPL-3.0). Ver [`LICENSES/`](LICENSES/).
 - El glitch parte del efecto *Scale* de [KWin](https://invent.kde.org/plasma/kwin), de Vlad Zahorodnii (GPL-2.0 o posterior).
-- El fondo incluye la marca **Arasaka** de *Cyberpunk 2077* (CD PROJEKT RED). Obra de fan, sin afiliación ni respaldo.
+- Los fondos incluyen las marcas **Arasaka**, **Kiroshi** y **Zetatech** de *Cyberpunk 2077* (CD PROJEKT RED). Obra de fan, sin afiliación ni respaldo.
 - Óptica, splash, inicio de sesión, bloqueo, anillo, dock, ventanas, glitch, terminal, avisos e iconos propios: hechos a cuatro manos por **Fredo** y **Claude**.
 
 <p align="center"><sub><code>&gt; fin de la transmisión_</code></sub></p>

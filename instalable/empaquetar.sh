@@ -12,7 +12,7 @@ cp instalar.sh "$o/"
 cp "$repo/barra/dock.js" "$o/"
 cp -r "$repo/sddm/." "$o/sddm/"
 cp "$repo/splash/Splash.qml" "$S/plasma/look-and-feel/com.fredo.optica/contents/splash/"
-cp "$repo/fondo-animado/main.qml" "$repo/fondo-animado/Hud.qml" "$S/plasma/wallpapers/com.fredo.anillo/contents/ui/"
+HOME=$o/home python3 "$repo/fondo-animado/build.py"   # parte del arasaka.png del propio paquete
 # iconos propios de aplicaciones; los de Concretum Vault son personales y no van
 for i in "$repo"/iconos/*.svg; do
   [[ $(basename "$i") == concretum-* ]] || cp "$i" "$S/icons/SkynetRedBlack-Vivo/scalable/apps/"
