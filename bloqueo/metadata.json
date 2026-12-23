@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "com.fredo.ojo",
+    "Name": "Óptica: ojo vigilante",
+    "Description": "Ojo del inicio de sesión para la pantalla de bloqueo",
+    "Version": "1.0",
+    "License": "MIT"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
