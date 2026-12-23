@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "Fredo Cuba Pérez" }],
+        "Category": "Window Open/Close Animation",
+        "Description": "Las ventanas entran en franjas con un destello rojo y se apagan como un monitor viejo",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-effect-scale",
+        "Id": "optica_glitch",
+        "License": "GPL",
+        "Name": "Óptica: glitch"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}
