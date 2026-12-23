@@ -2,6 +2,7 @@
 export-optica-*/
 copia-antes-skynet-*/
 barra/antes/
+ventanas/antes/
 # Versiones antiguas del instalable
 optica-instalable-*/
 __pycache__/
