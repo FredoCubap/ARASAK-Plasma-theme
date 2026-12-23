@@ -68,6 +68,12 @@
   <sub>Arriba, al abrir: franjas rotas que encajan. Abajo, al cerrar: tiembla y se apaga como un monitor viejo.</sub>
 </p>
 
+<h3 align="center">La consola y los avisos</h3>
+<p align="center">
+  <img src="assets/terminal.jpg" alt="Konsole con la paleta Óptica, el volumen y una notificación con marco de esquinas cortadas" width="90%"><br>
+  <sub>El rojo vivo queda para los errores. Avisos, volumen y menús emergentes llevan el marco del dock.</sub>
+</p>
+
 <h3 align="center">El centinela</h3>
 <p align="center">
   <img src="assets/bloqueo.jpg" alt="Pantalla de bloqueo con el ojo, dos terminales y la hora" width="90%"><br>
@@ -115,13 +121,23 @@
     <td>La cinta plegada, en negro.</td>
   </tr>
   <tr>
+    <td align="center"><img src="iconos/com.ktechpit.whatsie.svg" width="48" alt=""></td>
+    <td><b>WhatsApp</b></td>
+    <td>Icono y tema CSS para <a href="https://github.com/keshavbhatt/whatsie">Whatsie</a>.</td>
+  </tr>
+  <tr>
+    <td align="center">⌨</td>
+    <td><b>Warp, Konsole y Bash</b></td>
+    <td>Una sola paleta, el ojo de fondo en Warp y un prompt con rama de Git y código de error.</td>
+  </tr>
+  <tr>
     <td align="center">🎨</td>
     <td><b>Colores e iconos</b></td>
     <td>Esquema con contraste corregido y miles de iconos con el rojo aclarado.</td>
   </tr>
   <tr>
     <td align="center">🖱</td>
-    <td><b>Cursor, sonidos y Konsole</b></td>
+    <td><b>Cursor y sonidos</b></td>
     <td>Heredados de SkynetRedBlack.</td>
   </tr>
 </table>
@@ -152,12 +168,17 @@ tar xzf optica-completo.tar.gz
 
 La pantalla de bloqueo se copia, pero **no se activa sola**: ejecuta antes `probar.sh` y comprueba que se abre con tu contraseña.
 
+El instalador añade dos líneas a tu `~/.bashrc` para el prompt y cambia el tema de Warp si lo tienes. Guarda copia en `optica/terminal/antes/`.
+
+**WhatsApp:** en Whatsie, abre *Ajustes → Apariencia → Custom CSS* y elige `optica/whatsapp/optica-whatsapp.css`. Si usas la versión Flatpak, copia antes el archivo a tu carpeta de Documentos.
+
 Para quitar una pieza y volver a la de KDE:
 
 ```bash
 ./optica/ventanas/volver.sh   # bordes y botones
 ./optica/glitch/volver.sh     # animación de ventanas
 ./optica/bloqueo/volver.sh    # pantalla de bloqueo
+./optica/terminal/volver.sh   # Warp, Konsole y prompt
 ```
 
 <details>
@@ -205,7 +226,9 @@ El ojo de la pantalla de bloqueo también se anima mientras la pantalla está en
 | `splash/` | Pantalla de carga |
 | `sddm/` | Inicio de sesión |
 | `fondo-animado/` | Plugin del anillo giratorio y el monitor de sistema (`Hud.qml`) |
-| `barra/` | Estilo de Plasma y disposición del dock |
+| `barra/` | Estilo de Plasma (panel, avisos, volumen) y disposición del dock |
+| `terminal/` | Paleta para Warp y Konsole, y prompt de Bash |
+| `whatsapp/` | Tema CSS para Whatsie |
 | `ventanas/` | Bordes y botones (Aurorae) |
 | `glitch/` | Efecto de KWin al abrir y cerrar ventanas |
 | `bloqueo/` | Fondo de la pantalla de bloqueo |
@@ -234,6 +257,6 @@ El ojo de la pantalla de bloqueo también se anima mientras la pantalla está en
 - Base del tema: [SkynetRedBlack](https://github.com/kd0frg/SkynetRedBlack) de **kd0frg** (MIT, GPL-3.0 y LGPL-3.0). Ver [`LICENSES/`](LICENSES/).
 - El glitch parte del efecto *Scale* de [KWin](https://invent.kde.org/plasma/kwin), de Vlad Zahorodnii (GPL-2.0 o posterior).
 - El fondo incluye la marca **Arasaka** de *Cyberpunk 2077* (CD PROJEKT RED). Obra de fan, sin afiliación ni respaldo.
-- Óptica, splash, inicio de sesión, bloqueo, anillo, dock, ventanas, glitch e iconos propios: hechos a cuatro manos por **Fredo** y **Claude**.
+- Óptica, splash, inicio de sesión, bloqueo, anillo, dock, ventanas, glitch, terminal, avisos e iconos propios: hechos a cuatro manos por **Fredo** y **Claude**.
 
 <p align="center"><sub><code>&gt; fin de la transmisión_</code></sub></p>

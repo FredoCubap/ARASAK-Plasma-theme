@@ -40,6 +40,33 @@ hints = ''.join(f'<rect id="hint-{s}-margin" x="{200+i*20}" y="0" width="6" heig
                 for i, s in enumerate(('top', 'bottom', 'left', 'right')))
 save('panel-background.svg', frame('', 0, 0, S, panel) + hints)
 
+# ---- avisos, volumen y menús emergentes: mismo marco que el panel ----
+def popup(n):
+    """Contorno opaco de la pieza, para que KWin recorte la ventana igual que el dibujo."""
+    if n == 'topleft': return f'<path d="M{S} 0V{S}H0Z" fill="#000"/>'
+    if n == 'bottomright': return f'<path d="M0 0H{S}L0 {S}Z" fill="#000"/>'
+    return rect(0, 0, S, S, '#000')
+def hint(m):
+    return ''.join(f'<rect id="hint-{s}-margin" x="{200+i*20}" y="0" width="{m}" height="{m}" fill="#000" fill-opacity="0"/>'
+                   for i, s in enumerate(('top', 'bottom', 'left', 'right')))
+for base in ('', 'translucent', 'solid'):   # Plasma elige carpeta según la transparencia activa
+    for name, m in (('dialogs/background.svg', 8), ('widgets/tooltip.svg', 6)):
+        f = out / base / name
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">{frame("", 0, 0, S, panel)}'
+                     f'{frame("mask-", 0, 100, S, popup)}{hint(m)}</svg>\n')
+
+# ---- barras de progreso y volumen ----
+def bar(fill, edge):
+    def parts(n):
+        o = rect(0, 0, 3, 3, fill)
+        for side, r in (('top', (0, 0, 3, 1)), ('bottom', (0, 2, 3, 1)), ('left', (0, 0, 1, 3)), ('right', (2, 0, 1, 3))):
+            if side in n: o += rect(*r, edge)
+        return o
+    return parts
+save('bar_meter_horizontal.svg', frame('bar-inactive-', 0, 0, 3, bar('#1a0506', MID)) + frame('bar-active-', 0, 20, 3, bar(RED, RED))
+     + '<rect id="hint-bar-size" x="100" y="0" width="8" height="8" fill="none"/>')
+
 # ---- indicadores de tareas ----
 T = 8
 def state(bg, bg_o, bar, bar_h, corners=None):

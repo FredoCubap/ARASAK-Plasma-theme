@@ -18,7 +18,7 @@ rm -f "$HOME/.cache/icon-cache.kcache"
 [[ ${1:-} == --solo-copiar ]] && { echo "Archivos copiados."; exit 0; }
 
 B="$HOME/optica-panel-anterior-$(date +%Y%m%d-%H%M%S)"; mkdir "$B"
-for f in plasma-org.kde.plasma.desktop-appletsrc plasmashellrc plasmarc kdeglobals kwinrc; do
+for f in plasma-org.kde.plasma.desktop-appletsrc plasmashellrc plasmarc kdeglobals kwinrc konsolerc; do
   [[ -f $HOME/.config/$f ]] && cp "$HOME/.config/$f" "$B/"
 done
 js() { qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$1"; }
@@ -36,9 +36,11 @@ js 'panels().forEach(p=>p.widgets().forEach(w=>{if(w.type=="org.kde.plasma.kicko
 # Bordes y animación de ventanas. Si KWin no los admite, el resto sigue adelante
 ./ventanas/aplicar.sh || echo "No se pudieron activar los bordes de ventana: ejecuta $PWD/ventanas/volver.sh"
 ./glitch/aplicar.sh || { echo "No se pudo activar el glitch: se deja la animación de KDE"; ./glitch/volver.sh || true; }
+./terminal/aplicar.sh || echo "No se pudo activar la terminal: ejecuta $PWD/terminal/volver.sh"
 kbuildsycoca6 >/dev/null 2>&1 || true
 systemctl --user restart plasma-plasmashell.service
 echo "Listo. Configuración anterior guardada en $B"
 echo "Inicio de sesión: sudo $PWD/sddm/instalar.sh"
 # El bloqueo no se activa solo: primero hay que comprobar que abre con tu contraseña
 echo "Pantalla de bloqueo: prueba con $PWD/bloqueo/probar.sh y, si desbloquea, ejecuta $PWD/bloqueo/aplicar.sh"
+echo "WhatsApp: en Whatsie, Ajustes > Apariencia > Custom CSS, elige $PWD/whatsapp/optica-whatsapp.css"

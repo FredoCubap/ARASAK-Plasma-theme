@@ -17,7 +17,7 @@ cp "$repo/fondo-animado/main.qml" "$repo/fondo-animado/Hud.qml" "$S/plasma/wallp
 for i in "$repo"/iconos/*.svg; do
   [[ $(basename "$i") == concretum-* ]] || cp "$i" "$S/icons/SkynetRedBlack-Vivo/scalable/apps/"
 done
-for d in ventanas glitch bloqueo; do
+for d in ventanas glitch bloqueo terminal whatsapp; do
   rm -rf "${o:?}/$d"; mkdir "$o/$d"
   tar c -C "$repo/$d" --exclude=antes --exclude=__pycache__ . | tar x -C "$o/$d"
 done
@@ -28,6 +28,13 @@ python3 "$o/glitch/build.py"
 mkdir -p "$S/kwin/effects"; rm -rf "$S/kwin/effects/optica_glitch"
 cp -r "$o/glitch/optica_glitch" "$S/kwin/effects/"
 HOME=$o/home "$o/bloqueo/instalar.sh"
+
+# estilo de Plasma: barra/build.py parte de una base, que aquí es el del paquete anterior
+mkdir -p "$tmp/base/.local/share/plasma/desktoptheme"
+cp -r "$S/plasma/desktoptheme/Optica" "$tmp/base/.local/share/plasma/desktoptheme/SkynetRedBlack"
+HOME=$tmp/base python3 "$repo/barra/build.py"
+rm -rf "$S/plasma/desktoptheme/Optica"
+cp -r "$tmp/base/.local/share/plasma/desktoptheme/Optica" "$S/plasma/desktoptheme/"
 
 tar czf nuevo.tar.gz --owner=0 --group=0 --sort=name -C "$tmp" optica
 mv nuevo.tar.gz optica-completo.tar.gz

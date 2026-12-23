@@ -1,0 +1,28 @@
+name: Óptica
+accent: '#e40314'
+cursor: '#e40314'
+background: '#060404'
+foreground: '#e6dcdc'
+details: darker
+background_image:
+  path: optica-ojo.jpg
+  opacity: 100
+terminal_colors:
+  normal:
+    black: '#241315'
+    red: '#ff3b46'
+    green: '#86bfa4'
+    yellow: '#e0a458'
+    blue: '#86a8c2'
+    magenta: '#d07a98'
+    cyan: '#7fb5bd'
+    white: '#d5caca'
+  bright:
+    black: '#76868a'
+    red: '#ff7a82'
+    green: '#b2dcc8'
+    yellow: '#ffc987'
+    blue: '#b3cde0'
+    magenta: '#eba6bd'
+    cyan: '#acd8de'
+    white: '#ffffff'
